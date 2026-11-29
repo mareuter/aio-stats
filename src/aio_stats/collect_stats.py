@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2024-2025 Michael Reuter
+# SPDX-FileCopyrightText: 2024-2026 Michael Reuter
 #
 # SPDX-License-Identifier: MIT
 
@@ -89,7 +89,11 @@ def main(opts: argparse.Namespace) -> None:
                 print(f"Failed to find bounds for {location}.{feed}")
             except KeyError:
                 pass
-            stats.make_stats(bounds)
+            try:
+                stats.make_stats(bounds)
+            except IndexError:
+                print(f"{location}.{feed} has no data.")
+                continue
             stats.save_stats(opts.output_dir, location)
 
 
