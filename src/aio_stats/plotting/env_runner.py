@@ -74,7 +74,11 @@ def main(opts: argparse.Namespace) -> None:
             data_path = f"{top_data_path}/{feed}/{year}/{m_str}"
 
             data = DataReader(pathlib.Path(data_path))
-            data.read_month()
+            try:
+                data.read_month()
+            except FileNotFoundError:
+                print(f"{location}:{feed} not found!")
+                continue
             df = data.table.to_pandas()
 
             for plot_function in plot_functions:

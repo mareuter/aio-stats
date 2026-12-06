@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2024-2025 Michael Reuter
+# SPDX-FileCopyrightText: 2024-2026 Michael Reuter
 #
 # SPDX-License-Identifier: MIT
 
